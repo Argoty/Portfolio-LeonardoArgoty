@@ -59,7 +59,7 @@ export const HERO = {
 
 export const LANGUAGES = [
   { icon: esIcon, name: 'Español', level: 'Nativo' },
-  { icon: enIcon, name: 'Inglés', level: 'A2' },
+  { icon: enIcon, name: 'Inglés', level: 'B1' },
 ];
 
 export const PROJECTS = [
@@ -160,7 +160,7 @@ export const SKILLS = [
     name: "React",
   },
   {
-    icon: <TbBrandNextjs className="text-4xl text-white lg:text-5xl" />,
+    icon: <TbBrandNextjs className="text-4xl text-ink lg:text-5xl" />,
     name: "Next.js",
   },
   {
@@ -172,7 +172,7 @@ export const SKILLS = [
     name: "Springboot",
   },
   {
-    icon: <SiExpress className="text-4xl text-white lg:text-5xl" />,
+    icon: <SiExpress className="text-4xl text-ink lg:text-5xl" />,
     name: "Express",
   },
   {

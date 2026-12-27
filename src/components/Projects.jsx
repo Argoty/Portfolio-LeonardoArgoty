@@ -17,7 +17,7 @@ const Projects = () => {
                     PROJECTS.map((project, i) => (
                         <motion.div
                             key={i}
-                            className="border border-stone-50/30 bg-white/3 p-6 rounded-3xl hover:shadow-lg hover:shadow-blue-700"
+                            className="border border-line bg-white/3 p-6 rounded-3xl hover:shadow-lg hover:shadow-blue-700"
                             whileInView={{ opacity: 1, y: 0 }}
                             initial={{ opacity: 0, y: 50 }}
                             transition={{ duration: 0.8 }}
@@ -58,7 +58,7 @@ const Projects = () => {
                                     {project.name}
                                 </h6>
 
-                                <p className="mb-4 text-neutral-350">
+                                <p className="mb-4 text-muted">
                                     {project.description}
                                 </p>
 
@@ -68,7 +68,7 @@ const Projects = () => {
                                         project.technologies.map((t, i) => (
                                             <span
                                                 key={i}
-                                                className='mr-2 mt-4 bg-blue-900/30 text-blue-200 rounded-md px-3 py-1 text-sm font-medium hover:bg-blue-900/50 hover:text-blue-100 transition-colors duration-300'
+                                                className='mr-2 mt-4 bg-tag text-tag-ink rounded-md px-3 py-1 text-sm font-medium hover:bg-tag-hover hover:text-tag-ink-hover transition-colors duration-300'
                                             >
                                                 {t}
                                             </span>

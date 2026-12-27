@@ -28,11 +28,11 @@ const Experience = () => {
                                     <span className='text-xl text-blue-400'>{exp.company}</span>
                                 </h6>
 
-                                <p className='mb-4 text-neutral-400 text-base'>{exp.description}</p>
+                                <p className='mb-4 text-muted text-base'>{exp.description}</p>
                                 {/* TECNOLOGIAS USADAS */}
                                 {
                                     exp.technologies.map((t, i) => (
-                                        <span key={i} className=' hover:shadow-lg hover:shadow-blue-700 mr-2 mt-4 bg-blue-900/70 text-blue-200 rounded-sm px-2 py-1 text-sm font-medium'>{t}</span>
+                                        <span key={i} className=' hover:shadow-lg hover:shadow-blue-700 mr-2 mt-4 bg-tag-strong text-blue-200 rounded-sm px-2 py-1 text-sm font-medium'>{t}</span>
                                     ))
                                 }
                             </motion.div>

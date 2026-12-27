@@ -43,7 +43,7 @@ const Skills = () => {
                     <motion.div
                         variants={itemVariants}
                         key={i}
-                        className="flex flex-col items-center justify-center bg-stone-800/80 rounded-2xl p-5 shadow-md hover:scale-105 transition-transform duration-300"
+                        className="flex flex-col items-center justify-center bg-chip ring-1 ring-chip-line rounded-2xl p-5 shadow-md hover:scale-105 transition-transform duration-300"
                     >
                         <div className="mb-3">{s.icon}</div>
                         <h3 className="text-md lg:text-lg font-medium text-center">{s.name}</h3>

@@ -82,7 +82,7 @@ const ContactForm = () => {
                     <FiMail className='text-xl group-hover:text-blue-500' />
                     <a
                         href={`mailto:${CONTACT.email}`}
-                        className='text-lg text-stone-100 relative group'
+                        className='text-lg text-ink relative group'
                     >
                         {CONTACT.email}
                         {/* Línea del link al hacer hover */}
@@ -95,7 +95,7 @@ const ContactForm = () => {
                     initial={{ opacity: 0, x: 40 }}
                     transition={{ duration: 0.3 }} className='flex items-center gap-2 transition-transform duration-300 transform hover:scale-105 group'>
                     <FiMapPin className='text-xl group-hover:text-cyan-400' />
-                    <p className='text-lg text-stone-100'>
+                    <p className='text-lg text-ink'>
                         {CONTACT.location}
                     </p>
                 </motion.div>
@@ -112,7 +112,7 @@ const ContactForm = () => {
                             value={formData.name}
                             placeholder='Nombre'
                             onChange={handleChange}
-                            className='w-full mb-8 appearance-none rounded-xl border border-stone-50/30 bg-transparent px-3 py-2 text-sm focus:border-stone-400 focus:outline-none'
+                            className='w-full mb-8 appearance-none rounded-xl border border-line bg-transparent px-3 py-2 text-sm focus:border-stone-400 focus:outline-none'
                         />
                         {errors.name && (
                             <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className='text-sm text-red-400'>{errors.name}</motion.p>
@@ -126,7 +126,7 @@ const ContactForm = () => {
                             value={formData.email}
                             placeholder='Email'
                             onChange={handleChange}
-                            className='mb-8 w-full appearance-none rounded-xl border border-stone-50/30 bg-transparent px-3 py-2 text-sm focus:border-stone-400 focus:outline-none'
+                            className='mb-8 w-full appearance-none rounded-xl border border-line bg-transparent px-3 py-2 text-sm focus:border-stone-400 focus:outline-none'
                         />
                         {errors.email && (
                             <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className='text-sm text-red-400'>{errors.email}</motion.p>
@@ -143,7 +143,7 @@ const ContactForm = () => {
                         placeholder='Mensaje'
                         onChange={handleChange}
                         rows={6}
-                        className='mb-8 w-full appearance-none rounded-xl border border-stone-50/30 bg-transparent px-3 py-2 text-sm focus:border-stone-400 focus:outline-none'
+                        className='mb-8 w-full appearance-none rounded-xl border border-line bg-transparent px-3 py-2 text-sm focus:border-stone-400 focus:outline-none'
                     />
                     {errors.message && (
                         <p className='text-sm text-red-400'>{errors.message}</p>
@@ -151,7 +151,7 @@ const ContactForm = () => {
                 </div>
 
                 {/* Submit button */}
-                <button className={`px-4 py-2 border rounded-md border-stone-50/30 mb-8 w-full bg-stone-200 text-stone-900 text-md font-bold hover:bg-stone-300 hover:shadow-lg hover:shadow-blue-700 ${isSending ? "cursor-not-allowed opacity-50" : ""}`} disabled={isSending}>
+                <button className={`px-4 py-2 border rounded-md border-line mb-8 w-full bg-btn text-btn-ink text-md font-bold hover:bg-btn-hover hover:shadow-lg hover:shadow-blue-700 ${isSending ? "cursor-not-allowed opacity-50" : ""}`} disabled={isSending}>
                     <div className='flex items-center justify-center gap-3'>
                         {isSending ? "Enviando..." : "Enviar"}
                         <FiSend />
