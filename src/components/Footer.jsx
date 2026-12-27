@@ -7,7 +7,7 @@ const Footer = ({ logoSrc }) => {
   return (
     <footer className='mb-3 mt-20'>
         <div className='flex items-center justify-center'>
-            <motion.img initial={{opacity: 0}} whileInView={{opacity:1}} transition={{duration: 0.5}} src={logoSrc} alt="logo" width={200} className='my-10'/>
+            <motion.img initial={{opacity: 0}} whileInView={{opacity:1}} transition={{duration: 0.5}} src={logoSrc} alt="logo" width={180} className='my-10'/>
         </div>
 
         <div className='flex items-center justify-center gap-8'>

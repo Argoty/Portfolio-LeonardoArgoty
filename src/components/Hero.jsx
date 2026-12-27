@@ -1,7 +1,9 @@
 import React from 'react'
 import { HERO } from "../constants"
 import javierImg from "../assets/YoFoto.jpg"
+import cvPdf from "../assets/CV Leonardo Argoty.pdf"
 import { motion } from "framer-motion"
+import { FiDownload } from "react-icons/fi"
 
 import Typewriter from 'react-typewriter-effect';
 
@@ -38,6 +40,18 @@ const Hero = () => {
                 <p className='mb-8 p-2 text-lg'>
                     {HERO.description}
                 </p>
+
+                <motion.a
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, delay: 0.5 }}
+                    href={cvPdf}
+                    download="CV Leonardo Argoty.pdf"
+                    className='mb-8 ml-2 inline-flex items-center gap-2 rounded-md border border-line bg-btn px-5 py-2.5 font-bold text-btn-ink transition-colors duration-300 hover:bg-btn-hover'
+                >
+                    <FiDownload aria-hidden="true" />
+                    Descargar CV
+                </motion.a>
             </motion.div>
 
             <motion.div

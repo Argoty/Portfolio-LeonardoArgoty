@@ -151,7 +151,7 @@ const ContactForm = () => {
                 </div>
 
                 {/* Submit button */}
-                <button className={`px-4 py-2 border rounded-md border-line mb-8 w-full bg-btn text-btn-ink text-md font-bold hover:bg-btn-hover hover:shadow-lg hover:shadow-blue-700 ${isSending ? "cursor-not-allowed opacity-50" : ""}`} disabled={isSending}>
+                <button className={`px-4 py-2 border rounded-md border-line mb-8 w-full bg-btn text-btn-ink text-md font-bold hover:bg-btn-hover ${isSending ? "cursor-not-allowed opacity-50" : ""}`} disabled={isSending}>
                     <div className='flex items-center justify-center gap-3'>
                         {isSending ? "Enviando..." : "Enviar"}
                         <FiSend />
