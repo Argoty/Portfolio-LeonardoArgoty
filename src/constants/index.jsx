@@ -16,6 +16,7 @@ import projectImage6 from "../assets/p6.png";
 
 import esIcon from '../assets/es.png';
 import enIcon from '../assets/en.png';
+import tecnologoPdf from '../assets/Tecnólogo.pdf';
 
 import { RiReactjsLine } from "react-icons/ri";
 import { TbBrandNextjs } from "react-icons/tb";
@@ -193,6 +194,14 @@ export const EXPERIENCES = [
 ];
 
 export const EDUCATION = [
+  {
+    degree: "Tecnólogo en Desarrollo de Software",
+    institution: "Institución Universitaria EAM",
+    duration: "Diciembre 2026",
+    description:
+      "Título de tecnólogo con registro SNIES 107297, obtenido en Armenia (Quindío). Incluye el diploma y el acta de grado.",
+    certificate: tecnologoPdf,
+  },
   {
     degree: "Ingenieria Software",
     institution: "Universidad EAM",
