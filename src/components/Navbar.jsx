@@ -52,7 +52,7 @@ const Navbar = ({ theme, toggleTheme, logoSrc }) => {
                                 {
                                     NAVIGATION_LINKS.map((item, i) => (
                                         <li key={i}>
-                                            <a href={item.href} className='text-sm hover:text-blue-400' onClick={(e) => handleLinkClick(e, item.href)}>{item.label}</a>
+                                            <a href={item.href} className='text-sm hover:text-accent' onClick={(e) => handleLinkClick(e, item.href)}>{item.label}</a>
                                         </li>
                                     ))
                                 }

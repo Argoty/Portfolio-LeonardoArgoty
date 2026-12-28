@@ -11,7 +11,7 @@ const Hero = () => {
     return (
         <section className='flex min-h-screen flex-wrap items-center'>
             <motion.div initial={{ x: -50, opacity: 0 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1 }} className='w-full md:w-1/2'>
-                <h2 className='my-4 p-2 text-3xl font-bold md:text-5xl lg:text-6xl'>
+                <h2 className='my-4 p-2 font-display text-3xl font-bold md:text-5xl lg:text-6xl'>
                     Hola, soy <span
                         className='gradient-text'
                     >
@@ -23,14 +23,13 @@ const Hero = () => {
                     <span className='mr-2'>Soy</span>
                     <Typewriter
                         textStyle={{
-                            fontFamily: 'sans-serif',
-                            background: 'linear-gradient(90deg, #479aff, #959595)', // De azul claro a gris claro
+                            background: 'linear-gradient(90deg, var(--grad-from), var(--grad-to))',
                             backgroundClip: 'text',
                             WebkitBackgroundClip: 'text',
                             WebkitTextFillColor: 'transparent',
                         }}
                         startDelay={100}
-                        cursorColor="#3F3D56"
+                        cursorColor="var(--color-ink)"
                         multiText={HERO.qualities}
                         multiTextDelay={1000}
                         typeSpeed={100}
@@ -71,7 +70,7 @@ const Hero = () => {
                         width={270}
                         height={270}
                         alt="Javier Leonardo"
-                        className='rounded-full shadow-lg shadow-blue-700'
+                        className='rounded-full shadow-lg shadow-accent-strong'
                     />
                 </div>
             </motion.div>

@@ -16,7 +16,7 @@ Personal portfolio site for Leonardo Argoty (full-stack web developer, Colombia)
 src/
   App.jsx            # page composition: Hero, Navbar, Bio, Projects, Skills, Experience, Education, ContactForm, Footer
   main.jsx           # entry point, imports ./index.css
-  index.css          # Lato font import, Tailwind directives, theme CSS variables, .gradient-text, .bg-img
+  index.css          # Tailwind directives, theme CSS variables, .gradient-text, .section-title, .bg-img
   constants/index.jsx # ALL page content (NAVIGATION_LINKS, HERO, PROJECTS, BIO, SKILLS, EXPERIENCES, EDUCATION, SOCIAL_MEDIA_LINKS, CONTACT, LANGUAGES)
   components/        # one component per section (Hero, Navbar, ThemeToggle, Bio, Projects, Skills, Experience, Education, ContactForm, Footer)
   hooks/useTheme.js  # theme state: toggles `.light` class on <html>, persists to localStorage
@@ -30,16 +30,17 @@ src/
 
 Theme is CSS-variable driven:
 
-- `src/index.css` defines `:root` (dark defaults: `--color-ink`, `--color-muted`, `--color-surface`, `--color-chip`, `--color-line`, `--color-nav`, `--color-chip-line`, `--color-btn*`, `--color-tag*`, `--bg-img-opacity`) and a `.light` override on `html`.
-- `tailwind.config.js` maps those variables to semantic color names: `ink`, `muted`, `surface`, `chip`, `line`, `nav`, `chip-line`, `tag` (`.ink`, `.hover`, `.ink-hover`, `.strong`), `btn` (`.hover`, `.ink`).
+- `src/index.css` defines `:root` (dark defaults: `--color-ink`, `--color-muted`, `--color-surface`, `--color-chip`, `--color-line`, `--color-nav`, `--color-chip-line`, `--color-btn*`, `--color-tag*`, `--color-accent*`, `--color-cta*`, `--grad-from`/`--grad-to`, `--font-display`, `--bg-img-opacity`) and a `.light` override on `html`.
+- `tailwind.config.js` maps those variables to semantic color names: `ink`, `muted`, `surface`, `chip`, `line`, `nav`, `chip-line`, `tag` (`.ink`, `.hover`, `.ink-hover`, `.strong`), `btn` (`.hover`, `.ink`), `accent` (`.strong`), `cta` (`.hover`); plus `fontFamily.display` → `--font-display` (the `font-display` utility).
 
 Rules:
 
-- **Never** write raw hex/arbitrary colors in components and **never** use `dark:` variants — the theme is handled entirely by the CSS variables. (Existing exceptions: brand-color social icons in `constants/index.jsx`, the gradient definitions in `index.css`/`Hero.jsx`.)
-- Always reuse the semantic tokens (`text-ink`, `text-muted`, `bg-surface`, `bg-chip`, `border-line`, `bg-btn`, `text-btn-ink`, `bg-tag-strong`, `ring-chip-line`, ...).
-- Hover patterns: cards (Projects, Bio, Education, tags) use the signature `hover:shadow-lg hover:shadow-blue-700` glow. Solid `bg-btn` buttons (Hero CV, ContactForm submit) use **bg-only** hover (`hover:bg-btn-hover`) — the blue glow clashes with solid fills, especially in light mode. Don't mix the two.
-- Gradient headline class: `.gradient-text` (defined in `index.css`, used in `Hero.jsx`).
-- Font: **Lato** (Google Fonts import at the top of `index.css`, applied on `body`).
+- **Never** write raw hex/arbitrary colors in components and **never** use `dark:` variants — the theme is handled entirely by the CSS variables. (Existing exception: brand-color social icons in `constants/index.jsx`.)
+- Always reuse the semantic tokens (`text-ink`, `text-muted`, `bg-surface`, `bg-chip`, `border-line`, `bg-btn`, `text-btn-ink`, `text-accent`, `bg-tag-strong`, `ring-chip-line`, ...).
+- Accent system (blue palette, chosen to match the blue→violet background image): `--color-accent` (bright blue — link/icon hovers, contact underline, `::selection`), `--color-accent-strong` (deep blue — signature card glow `hover:shadow-accent-strong`, `.section-title` underline, `:focus-visible` ring), `--color-cta`/`--color-cta-hover` (solid Projects CTA). All palette values live only in `index.css` (`:root` + `.light`) — a future palette swap is a token edit, not a component edit. Cards (Projects, Bio, Education, tags) use the signature `hover:shadow-lg hover:shadow-accent-strong` glow. Solid buttons (`bg-btn` — Hero CV, ContactForm submit — and `bg-cta`) use **bg-only** hover (`hover:bg-btn-hover` / `hover:bg-cta-hover`) — the glow clashes with solid fills, especially in light mode. Don't mix the two.
+- Gradient headline class: `.gradient-text` (defined in `index.css`, used in `Hero.jsx`) — theme-aware via `--grad-from`/`--grad-to`.
+- Section titles: `font-display` (Barlow Semi Condensed 700) + `.section-title` (uppercase + accent underline) on the section `<h2>`s; the Hero `<h2>` uses `font-display` only.
+- Fonts: **Lato** for body/UI (400/700 only), **Barlow Semi Condensed** 700 for display titles — loaded via a single Google Fonts `<link>` in `index.html` (with preconnects, `display=swap`), applied on `body` / `--font-display`.
 
 ## Conventions
 

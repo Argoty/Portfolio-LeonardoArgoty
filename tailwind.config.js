@@ -26,6 +26,17 @@ export default {
           hover: 'var(--color-btn-hover)',
           ink: 'var(--color-btn-ink)',
         },
+        accent: {
+          DEFAULT: 'var(--color-accent)',
+          strong: 'var(--color-accent-strong)',
+        },
+        cta: {
+          DEFAULT: 'var(--color-cta)',
+          hover: 'var(--color-cta-hover)',
+        },
+      },
+      fontFamily: {
+        display: 'var(--font-display)',
       },
     },
   },

@@ -71,7 +71,7 @@ const ContactForm = () => {
         <div className='p-4 lg:w-3/4' id='contact'>
             <Toaster />
 
-            <h2 className='text-center text-4xl font-semibold my-8 tracking-tighter'>¡Contáctame!</h2>
+            <h2 className='text-center font-display section-title text-3xl font-semibold my-8'>¡Contáctame!</h2>
 
             {/* EMAIL AND LOCATION */}
             <div className='mb-8 flex flex-col md:flex-row md:justify-between gap-4'>
@@ -79,14 +79,14 @@ const ContactForm = () => {
                 <motion.div whileInView={{ opacity: 1, x: 0 }}
                     initial={{ opacity: 0, x: -40 }}
                     transition={{ duration: 0.3 }} className='flex items-center gap-2 transition-transform duration-300 transform hover:scale-105 group' >
-                    <FiMail className='text-xl group-hover:text-blue-500' />
+                    <FiMail className='text-xl group-hover:text-accent' />
                     <a
                         href={`mailto:${CONTACT.email}`}
                         className='text-lg text-ink relative group'
                     >
                         {CONTACT.email}
                         {/* Línea del link al hacer hover */}
-                        <span className="absolute left-0 bottom-[-3px] w-0 h-[2px] bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+                        <span className="absolute left-0 bottom-[-3px] w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
                     </a>
                 </motion.div>
 

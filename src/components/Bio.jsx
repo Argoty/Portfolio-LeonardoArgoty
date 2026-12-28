@@ -10,7 +10,7 @@ const Bio = () => {
         <section className='flex max-w-4xl flex-col gap-12' id='bio'>
             <motion.h2 whileInView={{ opacity: 1, y: 0 }}
                 initial={{ opacity: 0, y: -50 }}
-                transition={{ duration: 0.8 }} className='text-center text-3xl lg:text-4xl'>Sobre Mi</motion.h2>
+                transition={{ duration: 0.8 }} className='text-center font-display section-title text-3xl'>Sobre Mi</motion.h2>
 
             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.2 }} >
@@ -34,7 +34,7 @@ const Bio = () => {
                             whileInView={{ opacity: 1 }} 
                             transition={{ duration: 0.5, delay: 0.6 * index }}
                             key={index}
-                            className="flex items-center justify-between border border-neutral-500 rounded-lg p-3 bg-transparent w-full max-w-xs md:w-1/3 hover:shadow-lg hover:shadow-blue-700"
+                            className="flex items-center justify-between border border-neutral-500 rounded-lg p-3 bg-transparent w-full max-w-xs md:w-1/3 hover:shadow-lg hover:shadow-accent-strong"
                         >
                             <div className="flex items-center">
                                 <img src={lang.icon} alt={`${lang.name} icon`} className="w-8 h-8 mr-2" />
