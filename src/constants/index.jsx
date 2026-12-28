@@ -16,6 +16,7 @@ import projectImage6 from "../assets/p6.png";
 
 import esIcon from '../assets/es.png';
 import enIcon from '../assets/en.png';
+import tecnologoPdf from '../assets/Tecnólogo.pdf';
 
 import { RiReactjsLine } from "react-icons/ri";
 import { TbBrandNextjs } from "react-icons/tb";
@@ -59,7 +60,7 @@ export const HERO = {
 
 export const LANGUAGES = [
   { icon: esIcon, name: 'Español', level: 'Nativo' },
-  { icon: enIcon, name: 'Inglés', level: 'A2' },
+  { icon: enIcon, name: 'Inglés', level: 'B1' },
 ];
 
 export const PROJECTS = [
@@ -160,7 +161,7 @@ export const SKILLS = [
     name: "React",
   },
   {
-    icon: <TbBrandNextjs className="text-4xl text-white lg:text-5xl" />,
+    icon: <TbBrandNextjs className="text-4xl text-ink lg:text-5xl" />,
     name: "Next.js",
   },
   {
@@ -172,7 +173,7 @@ export const SKILLS = [
     name: "Springboot",
   },
   {
-    icon: <SiExpress className="text-4xl text-white lg:text-5xl" />,
+    icon: <SiExpress className="text-4xl text-ink lg:text-5xl" />,
     name: "Express",
   },
   {
@@ -193,6 +194,14 @@ export const EXPERIENCES = [
 ];
 
 export const EDUCATION = [
+  {
+    degree: "Tecnólogo en Desarrollo de Software",
+    institution: "Institución Universitaria EAM",
+    duration: "Diciembre 2026",
+    description:
+      "Título de tecnólogo con registro SNIES 107297, obtenido en Armenia (Quindío). Incluye el diploma y el acta de grado.",
+    certificate: tecnologoPdf,
+  },
   {
     degree: "Ingenieria Software",
     institution: "Universidad EAM",

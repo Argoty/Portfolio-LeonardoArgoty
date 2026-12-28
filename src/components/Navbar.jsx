@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
-import logo from "../assets/logo2.png"
 import { NAVIGATION_LINKS } from '../constants';
 import { FaTimes } from 'react-icons/fa';
 import { FaBars } from 'react-icons/fa6';
+import ThemeToggle from './ThemeToggle';
 
-const Navbar = () => {
+// eslint-disable-next-line react/prop-types -- ningún componente del proyecto usa PropTypes
+const Navbar = ({ theme, toggleTheme, logoSrc }) => {
     const [isMobileMenu, setIsMobileMenu] = useState(false);
 
     const toggleMobileMenu = () => {
@@ -36,26 +37,27 @@ const Navbar = () => {
         <div>
             <nav className='fixed left-0 right-0 top-4 z-50'>
                 {/* Desktop menu */}
-                <div className='mx-auto hidden max-w-2xl items-center justify-center rounded-xl border border-stone-50/30 bg-black/20 py-3 backdrop-blur-lg lg:flex'>
+                <div className='mx-auto hidden max-w-2xl items-center justify-center rounded-xl border border-line bg-nav px-4 py-3 backdrop-blur-lg lg:flex'>
                     <div className='flex items-center justify-between gap-6'>
                         {/* logo to go beggining */}
                         <div>
                             <a href="#">
-                                <img src={logo} alt="logo" width={150} />
+                                <img src={logoSrc} alt="logo" width={150} />
                             </a>
                         </div>
 
                         {/* navigation links */}
-                        <div>
-                            <ul className='flex items-center gap-4'>
+                        <div className='flex items-center gap-4'>
+                            <ul className='flex items-center gap-4 whitespace-nowrap'>
                                 {
                                     NAVIGATION_LINKS.map((item, i) => (
                                         <li key={i}>
-                                            <a href={item.href} className='text-sm hover:text-blue-400' onClick={(e) => handleLinkClick(e, item.href)}>{item.label}</a>
+                                            <a href={item.href} className='text-sm hover:text-accent' onClick={(e) => handleLinkClick(e, item.href)}>{item.label}</a>
                                         </li>
                                     ))
                                 }
                             </ul>
+                            <ThemeToggle theme={theme} onToggle={toggleTheme} />
                         </div>
                     </div>
                 </div>
@@ -66,12 +68,13 @@ const Navbar = () => {
                     <div className='flex items-center justify-between'>
                         <div>
                             <a href="#">
-                                <img src={logo} alt="logo" width={90} className='m-2' />
+                                <img src={logoSrc} alt="logo" width={90} className='m-2' />
                             </a>
                         </div>
 
                         {/* Menu button, its funcionality like the icons */}
-                        <div className='flex items-center'>
+                        <div className='flex items-center gap-4'>
+                            <ThemeToggle theme={theme} onToggle={toggleTheme} />
                             <button className='focus:outline-none lg:hidden' onClick={toggleMobileMenu}>
                                 {
                                     isMobileMenu ? (
