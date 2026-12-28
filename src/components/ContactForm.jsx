@@ -28,13 +28,13 @@ const ContactForm = () => {
     const validate = () => {
         let errors = {};
 
-        if (!formData.name) errors.name = "Name is required"
+        if (!formData.name) errors.name = "El nombre es obligatorio"
 
-        if (!formData.email) { errors.email = "Email is required" } else if (!/^\w+([.-_+]?\w+)*@\w+([.-]?\w+)*(\.\w{2,10})+$/.test(formData.email)) {
-            errors.email = "Email is invalid"
+        if (!formData.email) { errors.email = "El email es obligatorio" } else if (!/^\w+([.-_+]?\w+)*@\w+([.-]?\w+)*(\.\w{2,10})+$/.test(formData.email)) {
+            errors.email = "El email no es válido"
         }
 
-        if (!formData.message) errors.message = "Message is required";
+        if (!formData.message) errors.message = "El mensaje es obligatorio";
 
         return errors;
     }
@@ -56,12 +56,12 @@ const ContactForm = () => {
                 import.meta.env.VITE_EMAILJS_USER_ID
             )
                 .then(res => {
-                    toast.success("Message sent successfully!");
+                    toast.success("¡Mensaje enviado con éxito!");
                     setFormData({ name: "", email: "", message: "" })
                 })
                 .catch(err => {
                     console.log("ERROR: ", err);
-                    toast.error("Failed to send message. Try again later.")
+                    toast.error("No se pudo enviar el mensaje. Intenta de nuevo más tarde.")
                 })
                 .finally(() => setIsSending(false))
         }
